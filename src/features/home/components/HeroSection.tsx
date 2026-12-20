@@ -312,15 +312,29 @@ const TelemetryCard = () => (
       </svg>
 
       <div className="flex flex-col items-center justify-center pt-2 pb-3">
-        <svg viewBox="0 0 80 44" className="w-16 h-9 text-ink" fill="none" aria-hidden="true">
+        <svg
+          viewBox="0 0 80 44"
+          className="w-16 h-9 text-volt transition-transform duration-300 group-hover:scale-105"
+          fill="none"
+          aria-hidden="true"
+        >
           <path
             d="M12 31 L22 14 L42 18 L54 7 L68 12 L58 29 L38 25 L26 35 Z"
-            stroke="currentColor"
-            strokeWidth="1.4"
+            stroke="#D2FF00"
+            strokeWidth="1.6"
             strokeLinejoin="round"
+            className="transition-all duration-300 group-hover:[stroke-width:2.8]"
           />
-          <circle cx="54" cy="7" r="2.5" fill="#D2FF00" stroke="currentColor" strokeWidth="1.2" />
-          <circle cx="12" cy="31" r="2" fill="currentColor" />
+          <circle
+            cx="54"
+            cy="7"
+            r="2.5"
+            fill="#D2FF00"
+            stroke="#111210"
+            strokeWidth="1.1"
+            className="transition-all duration-300 group-hover:[stroke-width:1.8]"
+          />
+          <circle cx="12" cy="31" r="2" fill="#D2FF00" />
         </svg>
         <span className="mt-2 font-sans font-extrabold text-[11px] tracking-[0.06em] uppercase text-ink text-center leading-tight">
           DRDO CABS
@@ -333,14 +347,57 @@ const TelemetryCard = () => (
       <div className="h-px w-full bg-ink/20 my-2.5" />
 
       <div className="flex flex-col items-center justify-center pt-1">
-        <svg viewBox="0 0 84 44" className="w-16 h-9 text-ink" fill="none" aria-hidden="true">
-          <path d="M24 34 C14 29, 12 18, 21 10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-          <path d="M18 28 L12 26 M16 22 L10 20 M17 16 L12 13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-          <path d="M60 34 C70 29, 72 18, 63 10" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-          <path d="M66 28 L72 26 M68 22 L74 20 M67 16 L72 13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-          <rect x="31" y="12" width="22" height="22" rx="8" stroke="currentColor" strokeWidth="1.3" />
-          <path d="M31 23 H53" stroke="currentColor" strokeWidth="1.3" />
-          <circle cx="42" cy="18" r="2.2" fill="#D2FF00" stroke="currentColor" strokeWidth="1" />
+        <svg
+          viewBox="0 0 84 44"
+          className="w-16 h-9 text-volt transition-transform duration-300 group-hover:scale-105"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M24 34 C14 29, 12 18, 21 10"
+            stroke="#D2FF00"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            className="transition-all duration-300 group-hover:[stroke-width:2.6]"
+          />
+          <path
+            d="M18 28 L12 26 M16 22 L10 20 M17 16 L12 13"
+            stroke="#D2FF00"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            className="transition-all duration-300 group-hover:[stroke-width:2.6]"
+          />
+          <path
+            d="M60 34 C70 29, 72 18, 63 10"
+            stroke="#D2FF00"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            className="transition-all duration-300 group-hover:[stroke-width:2.6]"
+          />
+          <path
+            d="M66 28 L72 26 M68 22 L74 20 M67 16 L72 13"
+            stroke="#D2FF00"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            className="transition-all duration-300 group-hover:[stroke-width:2.6]"
+          />
+          <rect
+            x="31"
+            y="12"
+            width="22"
+            height="22"
+            rx="8"
+            stroke="#D2FF00"
+            strokeWidth="1.6"
+            className="transition-all duration-300 group-hover:[stroke-width:2.8]"
+          />
+          <path
+            d="M31 23 H53"
+            stroke="#D2FF00"
+            strokeWidth="1.6"
+            className="transition-all duration-300 group-hover:[stroke-width:2.8]"
+          />
+          <circle cx="42" cy="18" r="2.2" fill="#D2FF00" stroke="#111210" strokeWidth="1" />
         </svg>
         <span className="mt-1.5 font-sans font-extrabold text-[9.5px] tracking-[0.07em] uppercase text-ink text-center leading-tight">
           CS Engineer
@@ -381,20 +438,7 @@ const HeroSection = () => {
       </motion.div>
 
       {/* Main Center Composition */}
-      <div className="section-container relative z-10 flex-1 flex flex-col justify-center items-center pt-4 pb-8 md:pb-6">
-        {/* Eyebrow pill (single-line crisp fit on mobile) */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: "easeOut" }}
-          className="mb-4 sm:mb-5 inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full border border-ink/15 bg-paper/80 backdrop-blur-sm"
-        >
-          <span className="w-2 h-2 rounded-full bg-volt border border-ink/60 animate-pulse-dot shrink-0" />
-          <span className="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.18em] text-ink/80 whitespace-nowrap">
-            2026 · Software · Web · AI Systems
-          </span>
-        </motion.div>
-
+      <div className="section-container relative z-10 flex-1 flex flex-col justify-center items-center pt-6 pb-8 md:pb-6">
         {/* Centerpiece Portrait + Wireframe Halo */}
         <div className="relative flex flex-col items-center justify-center w-full max-w-[920px] mx-auto">
           <WireframeHalo />

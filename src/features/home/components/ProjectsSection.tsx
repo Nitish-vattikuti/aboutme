@@ -171,8 +171,9 @@ const ProjectsSection = () => {
                 </span>
               </div>
               <h2 className="font-display font-black uppercase text-[clamp(2.4rem,6vw,5.2rem)] tracking-[-0.048em] leading-[0.88] text-ink">
-                Projects{" "}
-                <span className="font-editorial italic font-semibold lowercase tracking-[-0.02em] underline decoration-volt decoration-[7px] underline-offset-8">
+                Projects
+                <br />
+                <span className="font-editorial italic font-semibold lowercase tracking-[-0.02em] underline decoration-volt decoration-[7px] underline-offset-8 whitespace-nowrap">
                   hall of fame
                 </span>
               </h2>

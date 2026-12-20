@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { CornerDownRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import robotHalf from "@/assets/offer-robot-half.png";
 import suitHalf from "@/assets/offer-suit-half.png";
 
@@ -94,7 +94,7 @@ const ServicesSection = () => {
               aria-label="Enquire about Software Systems"
               className="mt-5 sm:mt-6 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-volt text-obsidian hover:bg-volt-dim transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
             >
-              <CornerDownRight size={17} strokeWidth={2.2} />
+              <ArrowUpRight size={19} strokeWidth={2.3} />
             </a>
           </motion.div>
 
@@ -124,7 +124,7 @@ const ServicesSection = () => {
               aria-label="Enquire about Web Builds"
               className="mt-5 sm:mt-6 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-volt text-obsidian hover:bg-volt-dim transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
             >
-              <CornerDownRight size={17} strokeWidth={2.2} />
+              <ArrowUpRight size={19} strokeWidth={2.3} />
             </a>
           </motion.div>
         </div>
