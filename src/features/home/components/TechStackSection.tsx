@@ -1,16 +1,11 @@
-import { lazy, Suspense } from "react";
+import { motion } from "framer-motion";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { motion } from "framer-motion";
-
-import { cn } from "@/lib/utils";
 import servicenowIcon from "@/assets/servicenow.png";
-
-const TechGlobe = lazy(() => import("@/features/home/components/TechGlobe"));
 
 interface StackItem {
   name: string;
@@ -19,150 +14,127 @@ interface StackItem {
 }
 
 interface StackCategory {
+  index: string;
   label: string;
   items: StackItem[];
 }
 
 const stack: StackCategory[] = [
   {
+    index: "01",
     label: "Programming Languages",
     items: [
-      { name: "Python", icon: "python", desc: "General-purpose programming language used for ML, scripting, and simulation." },
-      { name: "SQL", icon: "mysql", desc: "Structured query language for managing relational databases." },
+      { name: "Python", icon: "python", desc: "General-purpose language for ML, scripting, and simulation." },
+      { name: "SQL", icon: "mysql", desc: "Structured query language for relational databases." },
       { name: "Java", icon: "java", desc: "Object-oriented language used for systems development." },
-      { name: "C/C++", icon: "cplusplus", desc: "System-level languages used for efficiency and performance." },
-      { name: "JavaScript", icon: "javascript", desc: "Web scripting language used to build interactive websites." },
+      { name: "C/C++", icon: "cplusplus", desc: "System-level languages for efficiency and performance." },
+      { name: "JavaScript", icon: "javascript", desc: "Web scripting language for interactive interfaces." },
     ],
   },
   {
+    index: "02",
     label: "Frameworks & Libraries",
     items: [
       { name: "NumPy", icon: "numpy", desc: "Scientific computing library for array processing in Python." },
       { name: "OpenCV", icon: "opencv", desc: "Open-source computer vision library for image and video processing." },
-      { name: "TensorFlow.js", icon: "tensorflow", desc: "Machine learning library for training and running models in-browser." },
-      { name: "Zustand", icon: "react", desc: "Lightweight state management library for React applications." },
-      { name: "HTML5", icon: "html5", desc: "Standard markup language used to structure web content." },
-      { name: "CSS3", icon: "css3", desc: "Style sheet language used to create responsive web layouts." },
+      { name: "TensorFlow.js", icon: "tensorflow", desc: "ML library for running models directly in-browser." },
+      { name: "Zustand", icon: "react", desc: "Lightweight state management for React applications." },
+      { name: "HTML5", icon: "html5", desc: "Standard markup language for structuring web content." },
+      { name: "CSS3", icon: "css3", desc: "Style sheet language for responsive web layouts." },
     ],
   },
   {
+    index: "03",
     label: "Tools & Systems",
     items: [
-      { name: "ServiceNow (CSA/CAD)", icon: servicenowIcon, desc: "Certified ServiceNow System Administrator & Application Developer (CSA/CAD)." },
+      { name: "ServiceNow (CSA/CAD)", icon: servicenowIcon, desc: "Certified ServiceNow System Administrator & Application Developer." },
       { name: "Docker", icon: "docker", desc: "Containerization platform to build, share, and run applications." },
       { name: "Linux", icon: "linux", desc: "Open-source Unix-like operating system." },
-      { name: "Git", icon: "git", desc: "Distributed version control system for tracking source code changes." },
-      { name: "GitHub", icon: "github", desc: "Cloud platform used for hosting code repositories and collaboration." },
+      { name: "Git", icon: "git", desc: "Distributed version control system." },
+      { name: "GitHub", icon: "github", desc: "Cloud platform for repositories and collaboration." },
       { name: "MySQL", icon: "mysql", desc: "Relational database management system." },
       { name: "PowerBI", icon: "powerbi", desc: "Business intelligence and data visualization platform." },
       { name: "Figma", icon: "figma", desc: "Collaborative interface design tool." },
     ],
   },
 ];
+
 const TechIcon = ({ slug }: { slug: string }) => {
   const isUrl = slug.startsWith("http") || slug.startsWith("/") || slug.startsWith("data:");
-  const isLobe = slug.startsWith("lobehub:");
-
-  const getIconUrl = (s: string) => {
-    if (isLobe) {
-      return `https://unpkg.com/@lobehub/icons-static-svg@latest/icons/${s.split(":")[1]}.svg`;
-    }
-    if (s === "amazonwebservices" || s === "amazonaws") return "https://cdn.simpleicons.org/amazonaws/FF9900";
-    return `https://cdn.simpleicons.org/${s}/currentColor`;
-  };
-
+  const src = isUrl ? slug : `https://cdn.simpleicons.org/${slug}/111210`;
   return (
     <img
-      src={isUrl ? slug : getIconUrl(slug)}
+      src={src}
       alt=""
-      className={cn(
-        "w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity duration-150",
-        !isUrl && !isLobe && slug !== "amazonwebservices" && "dark:invert",
-        isLobe && "dark:invert invert" 
-      )}
+      className="w-4 h-4 object-contain opacity-80 group-hover:opacity-100 transition-opacity"
       loading="lazy"
     />
   );
 };
 
-const LetterIcon = ({ name }: { name: string }) => {
-  const initials = name.split(/[\s.]+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-  return (
-    <span className="inline-flex items-center justify-center w-3.5 h-3.5 rounded-[3px] border border-border text-[7px] font-mono font-medium leading-none text-muted-foreground group-hover:text-foreground group-hover:border-muted-foreground/50 transition-colors duration-150 select-none">
-      {initials}
-    </span>
-  );
-};
-
 const TechStackSection = () => {
   return (
-    <TooltipProvider delayDuration={200}>
-      <section id="stack" className="section-spacing border-t border-border">
+    <TooltipProvider delayDuration={180}>
+      <section
+        id="stack"
+        className="bg-transparent section-spacing"
+      >
         <div className="section-container">
-          <p className="section-label mb-3">Tech Stack</p>
-          <h2 className="text-2xl md:text-3xl font-normal font-editorial tracking-[-0.02em] text-foreground mb-12">
-            Tools I Use
-          </h2>
-          {/* Mobile globe - above the list */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="block md:hidden mb-8"
-          >
-            <Suspense fallback={<div className="w-full h-[400px]" />}>
-              <TechGlobe compact />
-            </Suspense>
-          </motion.div>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <span className="section-eyebrow text-ink-muted block mb-2.5">
+                Tech Stack
+              </span>
+              <h2 className="font-display font-black uppercase text-[clamp(2.2rem,5vw,4.2rem)] tracking-[-0.045em] leading-[0.9] text-ink">
+                Tools I{" "}
+                <span className="font-editorial italic font-semibold lowercase tracking-[-0.02em]">
+                  build with
+                </span>
+              </h2>
+            </div>
+            <p className="max-w-[34ch] text-[14px] text-ink-muted">
+              A focused engineering toolkit spanning systems code, computer vision, cloud platforms, and modern web UI.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-            <div className="grid gap-10">
-              {stack.map((category, catIdx) => (
-                <motion.div
-                  key={category.label}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.4, delay: catIdx * 0.08 }}
-                >
-                  <p className="text-[13px] font-medium text-foreground mb-3.5">{category.label}</p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {stack.map((category, catIdx) => (
+              <motion.div
+                key={category.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: catIdx * 0.08 }}
+                className="rounded-2xl border border-ink/15 bg-white p-6 md:p-7 flex flex-col justify-between shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5 pb-4 border-b border-ink/10">
+                    <h3 className="font-display font-bold text-lg tracking-[-0.02em] text-ink">
+                      {category.label}
+                    </h3>
+                    <span className="px-2 py-0.5 rounded bg-volt text-obsidian font-mono text-[10px] font-semibold">
+                      {category.index}
+                    </span>
+                  </div>
+
                   <div className="flex flex-wrap gap-2">
-                    {category.items.map((item, itemIdx) => (
+                    {category.items.map((item) => (
                       <Tooltip key={item.name}>
                         <TooltipTrigger asChild>
-                          <motion.span
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.25, delay: catIdx * 0.08 + itemIdx * 0.03 }}
-                            className="group inline-flex items-center gap-2.5 font-mono text-[13px] px-4 py-2.5 rounded-md bg-card text-foreground border border-border hover:text-primary hover:border-primary/30 transition-all duration-150 cursor-default"
-                          >
-                            {item.icon ? <TechIcon slug={item.icon} /> : <LetterIcon name={item.name} />}
+                          <span className="group inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-ink/15 bg-paper hover:bg-volt hover:border-obsidian/40 font-mono text-[11.5px] text-ink transition-all duration-200 cursor-default">
+                            {item.icon && <TechIcon slug={item.icon} />}
                             {item.name}
-                          </motion.span>
+                          </span>
                         </TooltipTrigger>
-                        <TooltipContent className="max-w-[220px] text-xs">
+                        <TooltipContent className="max-w-[230px] text-xs bg-obsidian text-paper border-paper/15">
                           {item.desc}
                         </TooltipContent>
                       </Tooltip>
                     ))}
                   </div>
-                </motion.div>
-              ))}
-            </div>
-            {/* Desktop globe - side by side */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="hidden md:block sticky top-24 -mt-32"
-            >
-              <Suspense fallback={<div className="w-full h-[750px]" />}>
-                <TechGlobe />
-              </Suspense>
-            </motion.div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>

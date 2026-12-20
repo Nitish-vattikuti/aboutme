@@ -101,10 +101,10 @@ const AIChatBot = () => {
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
             onClick={() => setOpen(true)}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-primary text-primary-foreground px-4 py-3 shadow-lg hover:opacity-90 transition-opacity font-mono text-sm"
+            className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-obsidian text-paper border border-paper/15 px-4 py-3 shadow-xl hover:bg-volt hover:text-obsidian hover:border-obsidian/40 transition-all duration-200 font-sans font-bold text-xs uppercase tracking-[0.08em]"
           >
-            <MessageCircle size={18} />
-            Ask me anything
+            <MessageCircle size={16} />
+            Ask AI
           </motion.button>
         )}
       </AnimatePresence>
@@ -117,16 +117,16 @@ const AIChatBot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-3rem)] rounded-xl border border-border bg-card shadow-2xl flex flex-col overflow-hidden"
+            className="fixed bottom-6 right-6 z-50 w-[380px] max-w-[calc(100vw-3rem)] rounded-2xl border border-paper/15 bg-obsidian text-paper shadow-2xl flex flex-col overflow-hidden"
             style={{ height: "min(520px, calc(100vh - 6rem))" }}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-secondary/50">
-              <div className="flex items-center gap-2">
-                <span className="status-dot" />
-                <span className="font-mono text-xs text-foreground">nitish.ai</span>
+            <div className="flex items-center justify-between px-4 py-3.5 border-b border-paper/12 bg-obsidian-elevated">
+              <div className="flex items-center gap-2.5">
+                <span className="w-2 h-2 rounded-full bg-volt animate-pulse-dot" />
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-paper">nitish.ai</span>
               </div>
-              <button onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground transition-colors">
+              <button onClick={() => setOpen(false)} className="text-paper/60 hover:text-volt transition-colors" aria-label="Close chat">
                 <X size={16} />
               </button>
             </div>
@@ -135,13 +135,13 @@ const AIChatBot = () => {
             <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3">
               {messages.length === 0 && (
                 <div className="text-center py-8">
-                  <p className="text-sm text-muted-foreground mb-3">👋 Ask anything about Nitish</p>
+                  <p className="text-sm text-paper/70 mb-4">Ask anything about Nitish&apos;s work &amp; stack</p>
                   <div className="flex flex-wrap gap-2 justify-center">
                     {["What do you build?", "Your tech stack?", "Open for projects?"].map((q) => (
                       <button
                         key={q}
                         onClick={() => { setInput(q); }}
-                        className="text-xs font-mono px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+                        className="text-[11px] font-mono px-3 py-1.5 rounded-full border border-paper/15 text-paper/75 hover:text-obsidian hover:bg-volt hover:border-volt transition-colors"
                       >
                         {q}
                       </button>
@@ -153,14 +153,14 @@ const AIChatBot = () => {
                 <div key={i} className={cn("flex", msg.role === "user" ? "justify-end" : "justify-start")}>
                   <div
                     className={cn(
-                      "max-w-[85%] rounded-lg px-3 py-2 text-[13px] leading-relaxed",
+                      "max-w-[85%] rounded-xl px-3.5 py-2.5 text-[13px] leading-relaxed",
                       msg.role === "user"
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-foreground"
+                        ? "bg-volt text-obsidian font-medium"
+                        : "bg-obsidian-elevated text-paper border border-paper/10"
                     )}
                   >
                     {msg.role === "assistant" ? (
-                      <div className="prose prose-sm prose-neutral dark:prose-invert max-w-none [&_p]:my-1 [&_ul]:my-1 [&_ol]:my-1 [&_li]:my-0.5 [&_a]:text-primary [&_a]:underline [&_code]:text-[11px] [&_code]:bg-background/50 [&_code]:px-1 [&_code]:py-0.5 [&_code]:rounded">
+                      <div className="prose prose-sm prose-invert max-w-none [&_p]:my-1 [&_ul]:my-1 [&_ol]:my-1 [&_li]:my-0.5 [&_a]:text-volt [&_a]:underline [&_code]:text-[11px] [&_code]:bg-obsidian [&_code]:px-1 [&_code]:py-0.5 [&_code]:rounded">
                         <ReactMarkdown>{msg.content}</ReactMarkdown>
                       </div>
                     ) : (
@@ -171,21 +171,21 @@ const AIChatBot = () => {
               ))}
               {isLoading && messages[messages.length - 1]?.role === "user" && (
                 <div className="flex justify-start">
-                  <div className="bg-secondary rounded-lg px-3 py-2">
-                    <Loader2 size={14} className="animate-spin text-muted-foreground" />
+                  <div className="bg-obsidian-elevated border border-paper/10 rounded-xl px-3.5 py-2.5">
+                    <Loader2 size={14} className="animate-spin text-volt" />
                   </div>
                 </div>
               )}
             </div>
 
             {/* Input */}
-            <div className="border-t border-border p-3">
+            <div className="border-t border-paper/12 p-3 bg-obsidian-elevated">
               {rateLimited && (
-                <p className="text-[11px] text-destructive font-mono mb-2 text-center">
+                <p className="text-[11px] text-volt font-mono mb-2 text-center">
                   Slow down! Too many messages. Try again in a minute.
                 </p>
               )}
-              <div className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2">
+              <div className="flex items-center gap-2 rounded-full border border-paper/15 bg-obsidian px-4 py-2">
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -193,12 +193,13 @@ const AIChatBot = () => {
                   placeholder={rateLimited ? "Rate limited..." : "Ask me anything..."}
                   disabled={rateLimited}
                   maxLength={300}
-                  className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none font-mono disabled:opacity-50"
+                  className="flex-1 bg-transparent text-sm text-paper placeholder:text-paper/40 outline-none font-mono disabled:opacity-50"
                 />
                 <button
                   onClick={send}
                   disabled={!input.trim() || isLoading || rateLimited}
-                  className="text-primary hover:opacity-70 disabled:opacity-30 transition-opacity"
+                  className="text-volt hover:opacity-80 disabled:opacity-30 transition-opacity"
+                  aria-label="Send message"
                 >
                   <Send size={16} />
                 </button>

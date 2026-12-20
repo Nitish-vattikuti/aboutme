@@ -1,55 +1,68 @@
 import { motion } from "framer-motion";
 
 const principles = [
-  { label: "Systems over demos", detail: "Production reliability matters more than impressive prototypes" },
-  { label: "Evaluation before scaling", detail: "Measure what works before building more of it" },
-  { label: "Retrieval before prompting", detail: "Better context beats better prompts every time" },
-  { label: "Observability for every AI system", detail: "If you can't monitor it, you can't trust it" },
+  {
+    label: "Systems over demos",
+    detail: "Production reliability matters more than impressive prototypes.",
+  },
+  {
+    label: "Evaluation before scaling",
+    detail: "Measure what works before building more of it.",
+  },
+  {
+    label: "Retrieval before prompting",
+    detail: "Better context beats better prompts every time.",
+  },
+  {
+    label: "Observability for every AI system",
+    detail: "If you can't monitor it, you can't trust it.",
+  },
 ];
 
 const EngineeringApproachSection = () => {
   return (
-    <section id="approach" className="section-spacing border-t border-border">
+    <section
+      id="approach"
+      className="bg-transparent section-spacing"
+    >
       <div className="section-container">
-        <motion.p
-          className="section-label mb-3"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.3 }}
-        >
-          Engineering Approach
-        </motion.p>
-        <motion.h2
-          className="text-2xl md:text-3xl font-normal font-editorial tracking-[-0.02em] text-foreground mb-10"
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.05 }}
-        >
-          How I Think
-        </motion.h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span className="section-eyebrow text-ink-muted block mb-2.5">
+              Engineering Approach
+            </span>
+            <h2 className="font-display font-black uppercase text-[clamp(2.2rem,5vw,4.2rem)] tracking-[-0.045em] leading-[0.9] text-ink">
+              How I{" "}
+              <span className="font-editorial italic font-semibold lowercase tracking-[-0.02em]">
+                think
+              </span>
+            </h2>
+          </div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+            04 Core Principles
+          </span>
+        </div>
 
-        <div className="border-t border-border mt-8">
+        <div className="border-t border-ink/15">
           {principles.map((p, i) => (
             <motion.div
               key={p.label}
-              className="grid grid-cols-1 md:grid-cols-12 gap-4 py-8 border-b border-border/85 items-start group hover:bg-white/[0.01] px-4 transition-colors duration-200"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
+              transition={{ duration: 0.4, delay: i * 0.06 }}
+              className="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 py-7 md:py-9 px-3 md:px-5 border-b border-ink/15 items-center hover:bg-obsidian hover:text-paper transition-colors duration-300"
             >
-              <div className="md:col-span-1 font-mono text-[13px] text-primary/60 tracking-wider">
+              <div className="md:col-span-1 font-mono text-[12px] font-semibold text-ink-muted group-hover:text-volt transition-colors">
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <div className="md:col-span-4">
-                <h4 className="text-[15px] font-medium text-foreground leading-snug group-hover:text-primary transition-colors duration-150">
+              <div className="md:col-span-5">
+                <h3 className="font-display font-bold text-xl md:text-2xl tracking-[-0.03em] text-ink group-hover:text-paper transition-colors">
                   {p.label}
-                </h4>
+                </h3>
               </div>
-              <div className="md:col-span-7">
-                <p className="text-[13px] text-muted-foreground leading-[1.6] font-light">
+              <div className="md:col-span-6">
+                <p className="text-[14px] md:text-[15px] text-ink-muted group-hover:text-paper/75 transition-colors leading-relaxed">
                   {p.detail}
                 </p>
               </div>

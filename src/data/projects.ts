@@ -4,6 +4,9 @@ import healthCover from "@/assets/healthcare_portal.png";
 import plateCover from "@/assets/number_plate.png";
 import uavCover from "@/assets/uav_simulation.png";
 import spectrafuseCover from "@/assets/spectrafuse.png";
+import resqnowCover from "@/assets/resqnow-cover.jpg";
+import resqnowPortal from "@/assets/resqnow-portal.jpg";
+import disputeguardCover from "@/assets/disputeguard-cover.jpg";
 
 export interface Project {
   title: string;
@@ -22,6 +25,7 @@ export interface Project {
   metrics?: { label: string; value: string }[];
   github?: string;
   demo?: string;
+  video?: string;
 }
 
 export interface ProjectCategory {
@@ -227,6 +231,108 @@ export const projectCategories: ProjectCategory[] = [
           "Compact model size suitable for deployment on edge systems like Raspberry Pi"
         ],
         github: "https://github.com/Nitish-vattikuti/Number-Plate-Detection-System"
+      }
+    ]
+  },
+  {
+    id: "servicenow",
+    label: "ServiceNow Applications",
+    tagline: "Scoped enterprise workflows, automation, and AI governance",
+    icon: "",
+    projects: [
+      {
+        title: "ResQNow",
+        summary: "Unified ServiceNow-powered community disaster response & relief portal turning fragmented SOS requests into triaged, deduplicated incidents",
+        image: resqnowCover,
+        gallery: [resqnowCover, resqnowPortal],
+        problem: "During cyclones, floods, and earthquakes, emergency requests arrive across disconnected phone calls, messaging apps, paper logs, and spreadsheets. Coordinators lose critical time sorting unverified calls without GPS data, warehouses dispatch supplies without real-time shelter visibility, and spontaneous volunteers mobilize without skill verification or structured tasking.",
+        architecture: "A custom ServiceNow scoped application (x_cdrr) built across 5 relational tables (emergency_request, volunteer, shelter, supply_allocation, and response_task) managing the full disaster lifecycle from citizen intake to commander dispatch and shelter load-balancing.",
+        architecturePipeline: [
+          "Citizen SOS Intake - Capture structured emergency requests via Service Portal / Record Producers under x_cdrr.public create-only ACLs",
+          "Automated Triage & P1–P4 Scoring - Run before insert/update Business Rules computing composite risk scores from urgency, medical risk, vulnerability, and environmental exposure",
+          "Geospatial Deduplication - Execute Haversine-based Script Include comparing incoming coordinates against active incidents within a 200m / 2-hour window",
+          "Workflow & Load-Balancing - Trigger asynchronous Flow Designer subflows for 15-minute P1 SLA escalations, capability-based volunteer matching, and 90% shelter capacity auto-rerouting",
+          "Commander Workspace - Surface live situational metrics, supply allocations, and dispatch queues inside UI Builder & Platform Analytics"
+        ],
+        decisions: [
+          "Implemented Haversine geospatial deduplication inside a reusable Script Include to catch duplicate SOS calls within 200m and 2 hours before multiple response teams are dispatched.",
+          "Enforced strict role-based ACL separation across x_cdrr.public (create-only intake), x_cdrr.volunteer (assigned tasks only, shielding citizen PII), and x_cdrr.coordinator (full dispatch).",
+          "Built threshold-triggered shelter occupancy flows that automatically reroute incoming transport once a shelter crosses 90% capacity."
+        ],
+        technologies: [
+          "ServiceNow",
+          "App Engine Studio",
+          "Flow Designer",
+          "Script Includes",
+          "Business Rules",
+          "UI Builder",
+          "Service Portal",
+          "Platform Analytics",
+          "ACLs",
+          "JavaScript"
+        ],
+        failureModes: [
+          "Duplicate SOS floods from the same disaster cluster overwhelming dispatchers (mitigated by 200m / 2-hour Haversine deduplication checks before task creation)",
+          "Citizen PII exposure to unvetted spontaneous volunteers (mitigated by scoped x_cdrr.volunteer ACLs restricting visibility strictly to assigned response_task records)",
+          "Surprise shelter overfills during rapid evacuations (mitigated by automated 90% occupancy threshold rerouting in Flow Designer)"
+        ],
+        metrics: [
+          { label: "P1 Dispatch Target", value: "< 20 min" },
+          { label: "Volunteer Match", value: "> 90%" },
+          { label: "Duplicate Redundancy", value: "< 5%" },
+          { label: "Shelter Reroute Cap", value: "90%" }
+        ],
+        results: [
+          "Critical (P1) Dispatch Time: Designed to cut dispatch time from 180–300 minutes to under 20 minutes",
+          "Volunteer Matching Accuracy: Projected above 90% (up from <30% manual verbal allocation)",
+          "Duplicate Dispatch Redundancy: Projected below 5% (down from 25%–40% wasted runs)",
+          "Shelter Overcapacity: Eliminates surprise overfills via automated 90% threshold rerouting"
+        ],
+        video: "https://drive.google.com/file/d/1foAmfbknDrrVKVMIIiq9WIDa-LifqMeh/view?usp=sharing"
+      },
+      {
+        title: "DisputeGuard",
+        summary: "Unified ServiceNow banking workflow platform for card dispute intake, explainable policy deadlines, privacy-masked AI summarization, and chargeback preparation",
+        image: disputeguardCover,
+        problem: "Banks receive card disputes—such as unrecognized payments, duplicate charges, missing refunds, and goods not received—across branches, call centers, email, and digital apps. Evidence ends up scattered across disconnected systems, timelines are strictly regulated, and agents spend hours piecing together history while managing sensitive cardholder data.",
+        architecture: "A scoped ServiceNow orchestration and case-management layer built on Tables, Business Rules, Flow Designer, Approvals, and Now Assist—connecting cardholders, dispute agents, supervisors, compliance, and finance teams with a mandatory PII-masking gate before AI summarization.",
+        architecturePipeline: [
+          "Dispute Intake & Evidence Checklist - Capture cases via Service Portal and enforce category-specific document readiness (transaction reference, statement, delivery date, receipt, merchant logs)",
+          "Explainable Policy & Deadline Engine - Run deterministic rules tracking which policy applies, policy version, next action owner, regulatory dates, network deadlines, and internal SLAs",
+          "Unified Deadline-Risk Queue - Rank cases in UI Builder Workspace by remaining deadline time, missing mandatory evidence, pending credit approvals, and dispute value",
+          "Privacy Checkpoint Before AI - Gate summaries through Case Data → Permitted-Field Selection → PII Detection → Masking → Validation → Now Assist → Output Check → Agent Review",
+          "Controlled Credit Approvals & Audit Trail - Enforce role-based ACLs, approval separation, duplicate-action protection, and immutable audit logging through chargeback packet prep"
+        ],
+        decisions: [
+          "Built a deterministic, explainable policy layer rather than black-box routing so compliance teams can inspect exact policy versions and keep regulatory, card-network, and internal SLAs distinct.",
+          "Inserted a strict PII detection and masking checkpoint prior to Now Assist inference, producing source-linked summaries that explicitly separate customer claims from verified facts.",
+          "Added duplicate-action guards and separation-of-duties ACLs across provisional credit approvals and finance escalations."
+        ],
+        technologies: [
+          "ServiceNow",
+          "Scoped Apps",
+          "Flow Designer",
+          "Now Assist",
+          "Business Rules",
+          "UI Builder",
+          "Service Portal",
+          "ACLs",
+          "JavaScript",
+          "JSON",
+          "Postman",
+          "Git"
+        ],
+        failureModes: [
+          "Sensitive cardholder PII leaking into generative AI prompts (prevented by mandatory permitted-field selection, PII detection, and masking before Now Assist)",
+          "Missed regulatory or card-network deadlines masked by simple case-age sorting (mitigated by a unified deadline-risk queue factoring remaining time and missing mandatory evidence)",
+          "Duplicate provisional credits or unauthorized self-approvals (blocked via approval separation, role-based ACLs, and duplicate-action guards)"
+        ],
+        results: [
+          "End-to-end orchestration connecting cardholders, agents, supervisors, compliance, and finance on one scoped data model",
+          "Privacy-safe Now Assist case summarization with source-linked distinctions between customer claims and verified facts",
+          "Full audit trail across policy evaluations, evidence readiness checks, provisional credit approvals, and chargeback packets"
+        ],
+        video: "https://drive.google.com/file/d/1LwNuyE8DCa0nJb2lKuvVSO3NTkKyfKQi/view?usp=sharing"
       }
     ]
   }
