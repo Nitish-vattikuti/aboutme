@@ -22,7 +22,6 @@ out vec4 fragColor;
 uniform sampler2D uSuitTex;
 uniform sampler2D uRobotTex;
 uniform sampler2D uDye;
-uniform sampler2D uVelocity;
 uniform vec4 uRect; // x=left/vw, y=bottomFromBottom/vh, z=w/vw, w=h/vh
 
 void main() {
@@ -33,17 +32,12 @@ void main() {
   );
 
   float d = texture(uDye, screenUv).r;
-  vec2 vel = texture(uVelocity, screenUv).xy;
 
-  // Crisp analytical liquid edge (no blurry oval softness, no fwidth flicker)
-  float reveal = smoothstep(0.155, 0.165, d);
-
-  // Subtle glassy liquid refraction along active fluid flow (flip Y to match image UV)
-  vec2 screenVel = vec2(vel.x, -vel.y);
-  vec2 refractUv = clamp(vUv - screenVel * 0.0004 * (1.0 - reveal * 0.5), 0.001, 0.999);
+  // Crisp analytical liquid edge (no velocity warping on the robot face/body!)
+  float reveal = smoothstep(0.16, 0.185, d);
 
   vec4 suitCol = texture(uSuitTex, vUv);
-  vec4 roboCol = texture(uRobotTex, refractUv);
+  vec4 roboCol = texture(uRobotTex, vUv);
 
   fragColor = mix(suitCol, roboCol, reveal);
 }`;
@@ -68,7 +62,7 @@ const WireframeHalo = () => (
       rx="238"
       ry="86"
       transform="rotate(-14 260 275)"
-      stroke="#FFE600"
+      stroke="#D2FF00"
       strokeOpacity="0.7"
       strokeWidth="1.25"
     />
@@ -109,16 +103,16 @@ const LiquidRevealPortrait = () => {
     };
     updateSize();
 
-    // Exact same physics constants & viewport aspectRatio as LiquidContours so splashes match 1:1
+    // Exact same clean laminar constants as LiquidContours so swirls cross seamlessly into portrait
     const sim = FluidSim.create(canvas, {
       simResolution: isMobile ? 96 : 128,
       dyeResolution: isMobile ? 256 : 512,
-      velocityDissipation: 0.982,
-      dyeDissipation: 0.955,
-      curl: 36,
+      velocityDissipation: 0.955,
+      dyeDissipation: 0.938,
+      curl: 9,
       pressureIterations: isMobile ? 10 : 14,
-      splatRadius: isMobile ? 0.0014 : 0.0011,
-      splatForce: 6400,
+      splatRadius: isMobile ? 0.0024 : 0.0018,
+      splatForce: 1850,
       aspectRatio: window.innerWidth / Math.max(1, window.innerHeight),
     });
     if (!sim) return;
@@ -165,9 +159,9 @@ const LiquidRevealPortrait = () => {
         sim.splat(
           target.prevX + dx * t,
           target.prevY + dy * t,
-          (dx / steps) * 1.2,
-          (dy / steps) * 1.2,
-          0.75
+          (dx / steps) * 1.1,
+          (dy / steps) * 1.1,
+          0.62 / steps
         );
       }
 
@@ -244,10 +238,6 @@ const LiquidRevealPortrait = () => {
         gl.uniform1i(gl.getUniformLocation(prog, "uDye"), 2);
         gl.activeTexture(gl.TEXTURE2);
         gl.bindTexture(gl.TEXTURE_2D, sim.dye.read.texture);
-
-        gl.uniform1i(gl.getUniformLocation(prog, "uVelocity"), 3);
-        gl.activeTexture(gl.TEXTURE3);
-        gl.bindTexture(gl.TEXTURE_2D, sim.velocity.read.texture);
 
         sim.blit(null);
       }
@@ -329,7 +319,7 @@ const TelemetryCard = () => (
             strokeWidth="1.4"
             strokeLinejoin="round"
           />
-          <circle cx="54" cy="7" r="2.5" fill="#FFE600" stroke="currentColor" strokeWidth="1.2" />
+          <circle cx="54" cy="7" r="2.5" fill="#D2FF00" stroke="currentColor" strokeWidth="1.2" />
           <circle cx="12" cy="31" r="2" fill="currentColor" />
         </svg>
         <span className="mt-2 font-sans font-extrabold text-[11px] tracking-[0.06em] uppercase text-ink text-center leading-tight">
@@ -350,7 +340,7 @@ const TelemetryCard = () => (
           <path d="M66 28 L72 26 M68 22 L74 20 M67 16 L72 13" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
           <rect x="31" y="12" width="22" height="22" rx="8" stroke="currentColor" strokeWidth="1.3" />
           <path d="M31 23 H53" stroke="currentColor" strokeWidth="1.3" />
-          <circle cx="42" cy="18" r="2.2" fill="#FFE600" stroke="currentColor" strokeWidth="1" />
+          <circle cx="42" cy="18" r="2.2" fill="#D2FF00" stroke="currentColor" strokeWidth="1" />
         </svg>
         <span className="mt-1.5 font-sans font-extrabold text-[9.5px] tracking-[0.07em] uppercase text-ink text-center leading-tight">
           CS Engineer

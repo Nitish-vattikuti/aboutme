@@ -73,7 +73,7 @@ const ServicesSection = () => {
               >
                 <motion.path
                   d="M18 52 C8 38, 16 14, 34 12 C48 10, 50 32, 36 46 C26 56, 16 54, 18 44 M56 48 L66 12 L82 48 L96 12 M104 30 C114 26, 124 20, 130 14"
-                  stroke="#FFE600"
+                  stroke="#D2FF00"
                   strokeWidth="7"
                   strokeLinecap="round"
                   strokeLinejoin="round"

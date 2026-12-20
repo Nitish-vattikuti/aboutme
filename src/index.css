@@ -13,7 +13,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 60 5% 6%;
 
-    --primary: 54 100% 50%;
+    --primary: 71 100% 50%;
     --primary-foreground: 60 5% 6%;
 
     --secondary: 60 6% 90%;
@@ -22,7 +22,7 @@
     --muted: 60 6% 90%;
     --muted-foreground: 75 3% 36%;
 
-    --accent: 54 100% 50%;
+    --accent: 71 100% 50%;
     --accent-foreground: 60 5% 6%;
 
     --destructive: 0 72% 45%;
@@ -30,7 +30,7 @@
 
     --border: 60 5% 84%;
     --input: 60 5% 84%;
-    --ring: 54 100% 50%;
+    --ring: 71 100% 50%;
 
     --radius: 0.5rem;
 
@@ -39,8 +39,8 @@
     --ln-paper-alt: #EFEFEA;
     --ln-obsidian: #0D0E0D;
     --ln-obsidian-elevated: #161816;
-    --ln-volt: #FFE600;
-    --ln-volt-dim: #E6CF00;
+    --ln-volt: #D2FF00;
+    --ln-volt-dim: #BCE600;
     --ln-olive: #3B3E34;
     --ln-ink: #111210;
     --ln-ink-muted: #5C5F58;

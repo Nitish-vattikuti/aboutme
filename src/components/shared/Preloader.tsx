@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 /**
  * Minimalist fullscreen preloader matching landonorris.com:
- * - Solid radium golden-yellow (#FFE600) canvas
+ * - Solid radium golden-yellow (#D2FF00) canvas
  * - Centered obsidian geometric NV monogram (N & V animate in separately)
  * - Subtle bold condensed uppercase "LOAD NITISH" at bottom center
  * - Fast, crisp upward wipe reveal onto the hero while NV lifts toward header center

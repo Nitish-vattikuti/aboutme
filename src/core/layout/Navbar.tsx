@@ -221,10 +221,10 @@ const Navbar = () => {
             {/* Subtle background contour grid */}
             <div className="pointer-events-none absolute inset-0 opacity-[0.06]">
               <svg className="w-full h-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
-                <path d="M-100 650 C200 420, 450 720, 750 400 C1020 120, 1180 280, 1350 90" stroke="#FFE600" strokeWidth="1.2" />
+                <path d="M-100 650 C200 420, 450 720, 750 400 C1020 120, 1180 280, 1350 90" stroke="#D2FF00" strokeWidth="1.2" />
                 <path d="M-50 450 C250 180, 520 500, 820 220 C1080 -20, 1180 120, 1350 30" stroke="#F7F7F4" strokeWidth="0.9" />
                 <circle cx="960" cy="480" r="240" stroke="#F7F7F4" strokeWidth="0.8" />
-                <circle cx="960" cy="480" r="160" stroke="#FFE600" strokeWidth="0.7" />
+                <circle cx="960" cy="480" r="160" stroke="#D2FF00" strokeWidth="0.7" />
               </svg>
             </div>
 

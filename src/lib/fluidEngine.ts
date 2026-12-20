@@ -58,12 +58,17 @@ uniform float aspectRatio;
 uniform vec3 color;
 uniform vec2 point;
 uniform float radius;
+uniform float maxVal;
 void main() {
   vec2 p = vUv - point;
   p.x *= aspectRatio;
   float splat = exp(-dot(p, p) / radius);
   vec3 base = texture(uTarget, vUv).xyz;
-  fragColor = vec4(base + splat * color, 1.0);
+  vec3 nextVal = base + splat * color;
+  if (maxVal > 0.0) {
+    nextVal = min(nextVal, vec3(maxVal));
+  }
+  fragColor = vec4(nextVal, 1.0);
 }`;
 
 const ADVECTION_FRAG = `#version 300 es
@@ -438,10 +443,11 @@ export class FluidSim {
       0.0
     );
     gl.uniform1f(gl.getUniformLocation(prog, "radius"), this.config.splatRadius);
+    gl.uniform1f(gl.getUniformLocation(prog, "maxVal"), 0.0);
     this.blit(this.velocity.write);
     this.velocity.swap();
 
-    // 2. Dye density splat
+    // 2. Dye density splat (clamped cleanly so fast sweeps never saturate)
     gl.bindTexture(gl.TEXTURE_2D, this.dye.read.texture);
     gl.uniform3f(
       gl.getUniformLocation(prog, "color"),
@@ -449,7 +455,8 @@ export class FluidSim {
       intensity,
       intensity
     );
-    gl.uniform1f(gl.getUniformLocation(prog, "radius"), this.config.splatRadius * 1.45);
+    gl.uniform1f(gl.getUniformLocation(prog, "radius"), this.config.splatRadius * 1.35);
+    gl.uniform1f(gl.getUniformLocation(prog, "maxVal"), 1.0);
     this.blit(this.dye.write);
     this.dye.swap();
   }

@@ -24,14 +24,14 @@ interface BlobConfig {
 const BLOBS: BlobConfig[] = [
   { cx: 210, cy: 260, rx: 300, ry: 185, rot: -0.35, speed: 0.00078, phase: 0.2, stroke: "#111210", opacity: 0.095, strokeWidth: 1.05, wobble: 0.15 },
   { cx: 210, cy: 260, rx: 200, ry: 118, rot: -0.35, speed: 0.00086, phase: 0.8, stroke: "#111210", opacity: 0.08, strokeWidth: 1, wobble: 0.17 },
-  { cx: 210, cy: 260, rx: 108, ry: 64, rot: -0.35, speed: 0.00095, phase: 1.4, stroke: "#D4B400", opacity: 0.26, strokeWidth: 1.25, wobble: 0.19 },
+  { cx: 210, cy: 260, rx: 108, ry: 64, rot: -0.35, speed: 0.00095, phase: 1.4, stroke: "#9CBF00", opacity: 0.28, strokeWidth: 1.25, wobble: 0.19 },
 
   { cx: 1210, cy: 360, rx: 330, ry: 200, rot: 0.42, speed: 0.00072, phase: 2.1, stroke: "#111210", opacity: 0.095, strokeWidth: 1.05, wobble: 0.16 },
   { cx: 1210, cy: 360, rx: 222, ry: 128, rot: 0.42, speed: 0.00082, phase: 2.9, stroke: "#111210", opacity: 0.075, strokeWidth: 1, wobble: 0.18 },
   { cx: 1210, cy: 360, rx: 122, ry: 66, rot: 0.42, speed: 0.0009, phase: 3.5, stroke: "#111210", opacity: 0.065, strokeWidth: 0.95, wobble: 0.19 },
 
   { cx: 710, cy: 760, rx: 375, ry: 165, rot: -0.14, speed: 0.00068, phase: 4.2, stroke: "#111210", opacity: 0.08, strokeWidth: 1.05, wobble: 0.14 },
-  { cx: 710, cy: 760, rx: 235, ry: 98, rot: -0.14, speed: 0.0008, phase: 4.9, stroke: "#D4B400", opacity: 0.2, strokeWidth: 1.2, wobble: 0.16 },
+  { cx: 710, cy: 760, rx: 235, ry: 98, rot: -0.14, speed: 0.0008, phase: 4.9, stroke: "#9CBF00", opacity: 0.22, strokeWidth: 1.2, wobble: 0.16 },
 ];
 
 const DISPLAY_VERT = `#version 300 es
@@ -55,9 +55,9 @@ void main() {
   float fill = smoothstep(0.155, 0.165, d);
   float rim = smoothstep(0.155, 0.19, d) * (1.0 - smoothstep(0.19, 0.25, d));
   vec3 stoneCol = vec3(0.84, 0.84, 0.80);
-  vec3 goldRim  = vec3(0.88, 0.78, 0.08);
-  vec3 col = mix(stoneCol, goldRim, rim * 0.22);
-  float alpha = fill * 0.52;
+  vec3 limeRim  = vec3(0.82, 1.0, 0.0);
+  vec3 col = mix(stoneCol, limeRim, rim * 0.2);
+  float alpha = fill * 0.42;
   fragColor = vec4(col, alpha);
 }`;
 
@@ -141,12 +141,12 @@ const LiquidContours = () => {
       sim = FluidSim.create(canvas, {
         simResolution: isMobile ? 96 : 128,
         dyeResolution: isMobile ? 256 : 512,
-        velocityDissipation: 0.982,
-        dyeDissipation: 0.955,
-        curl: 36,
+        velocityDissipation: 0.955,
+        dyeDissipation: 0.938,
+        curl: 9,
         pressureIterations: isMobile ? 10 : 14,
-        splatRadius: isMobile ? 0.0014 : 0.0011,
-        splatForce: 6400,
+        splatRadius: isMobile ? 0.0024 : 0.0018,
+        splatForce: 1850,
         aspectRatio: window.innerWidth / Math.max(1, window.innerHeight),
       });
 
@@ -196,7 +196,7 @@ const LiquidContours = () => {
           const t = s / steps;
           const sx = targetMouse.prevX + dx * t;
           const sy = targetMouse.prevY + dy * t;
-          sim.splat(sx, sy, (dx / steps) * 1.2, (dy / steps) * 1.2, 0.75);
+          sim.splat(sx, sy, (dx / steps) * 1.1, (dy / steps) * 1.1, 0.62 / steps);
         }
       }
 
