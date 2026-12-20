@@ -314,14 +314,14 @@ const TelemetryCard = () => (
       <div className="flex flex-col items-center justify-center pt-2 pb-3">
         <svg
           viewBox="0 0 80 44"
-          className="w-16 h-9 text-volt transition-transform duration-300 group-hover:scale-105"
+          className="w-16 h-9 text-ink transition-all duration-300 group-hover:scale-105 group-hover:text-[#D2FF00]"
           fill="none"
           aria-hidden="true"
         >
           <path
             d="M12 31 L22 14 L42 18 L54 7 L68 12 L58 29 L38 25 L26 35 Z"
-            stroke="#D2FF00"
-            strokeWidth="1.6"
+            stroke="currentColor"
+            strokeWidth="1.4"
             strokeLinejoin="round"
             className="transition-all duration-300 group-hover:[stroke-width:2.8]"
           />
@@ -330,11 +330,11 @@ const TelemetryCard = () => (
             cy="7"
             r="2.5"
             fill="#D2FF00"
-            stroke="#111210"
-            strokeWidth="1.1"
+            stroke="currentColor"
+            strokeWidth="1.2"
             className="transition-all duration-300 group-hover:[stroke-width:1.8]"
           />
-          <circle cx="12" cy="31" r="2" fill="#D2FF00" />
+          <circle cx="12" cy="31" r="2" fill="currentColor" />
         </svg>
         <span className="mt-2 font-sans font-extrabold text-[11px] tracking-[0.06em] uppercase text-ink text-center leading-tight">
           DRDO CABS
@@ -349,35 +349,35 @@ const TelemetryCard = () => (
       <div className="flex flex-col items-center justify-center pt-1">
         <svg
           viewBox="0 0 84 44"
-          className="w-16 h-9 text-volt transition-transform duration-300 group-hover:scale-105"
+          className="w-16 h-9 text-ink transition-all duration-300 group-hover:scale-105 group-hover:text-[#D2FF00]"
           fill="none"
           aria-hidden="true"
         >
           <path
             d="M24 34 C14 29, 12 18, 21 10"
-            stroke="#D2FF00"
-            strokeWidth="1.5"
+            stroke="currentColor"
+            strokeWidth="1.2"
             strokeLinecap="round"
             className="transition-all duration-300 group-hover:[stroke-width:2.6]"
           />
           <path
             d="M18 28 L12 26 M16 22 L10 20 M17 16 L12 13"
-            stroke="#D2FF00"
-            strokeWidth="1.5"
+            stroke="currentColor"
+            strokeWidth="1.2"
             strokeLinecap="round"
             className="transition-all duration-300 group-hover:[stroke-width:2.6]"
           />
           <path
             d="M60 34 C70 29, 72 18, 63 10"
-            stroke="#D2FF00"
-            strokeWidth="1.5"
+            stroke="currentColor"
+            strokeWidth="1.2"
             strokeLinecap="round"
             className="transition-all duration-300 group-hover:[stroke-width:2.6]"
           />
           <path
             d="M66 28 L72 26 M68 22 L74 20 M67 16 L72 13"
-            stroke="#D2FF00"
-            strokeWidth="1.5"
+            stroke="currentColor"
+            strokeWidth="1.2"
             strokeLinecap="round"
             className="transition-all duration-300 group-hover:[stroke-width:2.6]"
           />
@@ -387,17 +387,17 @@ const TelemetryCard = () => (
             width="22"
             height="22"
             rx="8"
-            stroke="#D2FF00"
-            strokeWidth="1.6"
+            stroke="currentColor"
+            strokeWidth="1.3"
             className="transition-all duration-300 group-hover:[stroke-width:2.8]"
           />
           <path
             d="M31 23 H53"
-            stroke="#D2FF00"
-            strokeWidth="1.6"
+            stroke="currentColor"
+            strokeWidth="1.3"
             className="transition-all duration-300 group-hover:[stroke-width:2.8]"
           />
-          <circle cx="42" cy="18" r="2.2" fill="#D2FF00" stroke="#111210" strokeWidth="1" />
+          <circle cx="42" cy="18" r="2.2" fill="#D2FF00" stroke="currentColor" strokeWidth="1" />
         </svg>
         <span className="mt-1.5 font-sans font-extrabold text-[9.5px] tracking-[0.07em] uppercase text-ink text-center leading-tight">
           CS Engineer
